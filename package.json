@@ -32,7 +32,7 @@
   },
   "devDependencies": {
     "electron": "^33.4.11",
-    "electron-builder": "^25.1.8",
+    "electron-builder": "^26.18.0",
     "pe-library": "^1.0.1",
     "resedit": "^2.0.3",
     "vite": "^5.4.21",
@@ -45,7 +45,7 @@
   "build": {
     "appId": "io.github.pauldron",
     "productName": "Pauldron",
-    "copyright": "Copyright \u00a9 2026 The Pauldron contributors (MIT)",
+    "copyright": "Copyright © 2026 The Pauldron contributors (MIT)",
     "directories": {
       "output": "release-desktop",
       "buildResources": "build-res"
