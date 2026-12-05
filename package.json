@@ -1,0 +1,138 @@
+{
+  "name": "pauldron",
+  "version": "0.2.0",
+  "description": "Free, open-source armor fitter: build a mannequin from your measurements, fit armor pieces to it, and export print-ready STLs.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "cosplay",
+    "armor",
+    "3d-printing",
+    "stl",
+    "mannequin",
+    "scaling",
+    "armorsmith-alternative"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:single": "vite build --mode single",
+    "build:app": "vite build --mode desktop",
+    "preview": "vite preview",
+    "test": "node tests/run.mjs",
+    "desktop": "vite build --mode desktop && electron .",
+    "dist": "vite build --mode desktop && electron-builder",
+    "dist:win": "vite build --mode desktop && electron-builder --win",
+    "dist:mac": "vite build --mode desktop && electron-builder --mac",
+    "dist:linux": "vite build --mode desktop && electron-builder --linux"
+  },
+  "dependencies": {
+    "fflate": "^0.8.2",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8",
+    "pe-library": "^1.0.1",
+    "resedit": "^2.0.3",
+    "vite": "^5.4.21",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "main": "electron/main.cjs",
+  "author": {
+    "name": "The Pauldron contributors"
+  },
+  "build": {
+    "appId": "io.github.pauldron",
+    "productName": "Pauldron",
+    "copyright": "Copyright \u00a9 2026 The Pauldron contributors (MIT)",
+    "directories": {
+      "output": "release-desktop",
+      "buildResources": "build-res"
+    },
+    "files": [
+      "electron/**",
+      "app/**",
+      "package.json",
+      "LICENSE"
+    ],
+    "artifactName": "Pauldron-${version}-${os}-${arch}.${ext}",
+    "fileAssociations": [
+      {
+        "ext": "pauldron",
+        "name": "Pauldron project",
+        "description": "Pauldron armor fitting project",
+        "role": "Editor",
+        "icon": "icon"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build-res/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "Pauldron-${version}-portable.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Pauldron",
+      "license": "LICENSE"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "category": "public.app-category.graphics-design",
+      "icon": "build-res/icon.png"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "tar.gz",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "category": "Graphics",
+      "icon": "build-res/icon.png",
+      "synopsis": "Fit cosplay armor to your body and export print-ready STLs"
+    },
+    "publish": null,
+    "afterPack": "build-res/after-pack.cjs"
+  }
+}

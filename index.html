@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pauldron — armor fitter</title>
+  <meta name="description" content="Free, open-source armor fitter. Build a mannequin from your measurements, fit armor to it, and export print-ready STLs." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 14c0-6 5-10 12-10s12 4 12 10l-4 2c-2-4-5-6-8-6s-6 2-8 6z' fill='%234da3ff'/%3E%3Cpath d='M8 18c2-3 5-4 8-4s6 1 8 4l-2 8H10z' fill='%23c9d3de'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="menubar" id="menubar">
+      <div class="brand" title="Pauldron">
+        <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 14c0-6 5-10 12-10s12 4 12 10l-4 2c-2-4-5-6-8-6s-6 2-8 6z" fill="#4da3ff"/><path d="M8 18c2-3 5-4 8-4s6 1 8 4l-2 8H10z" fill="#c9d3de"/></svg>
+        <span>Pauldron</span>
+      </div>
+      <nav class="menus" id="menus"></nav>
+      <div class="spacer"></div>
+      <div class="project-name" id="projectName">Untitled project</div>
+    </header>
+    <div class="toolbar" id="toolbar"></div>
+    <main class="workspace">
+      <aside class="panel left" id="leftPanel">
+        <div class="tabs" id="leftTabs" role="tablist"></div>
+        <div class="panel-body" id="leftBody"></div>
+      </aside>
+      <section class="viewport" id="viewport">
+        <div class="vp-label" id="vpLabel">Perspective</div>
+        <div class="vp-hint" id="vpHint"></div>
+        <div class="vp-overlay" id="vpOverlay"></div>
+        <div class="drop-zone" id="dropZone"><div>Drop STL, OBJ, 3MF, PLY or GLB files to import</div></div>
+        <div class="loading" id="loading">Loading Pauldron…</div>
+      </section>
+      <aside class="panel right" id="rightPanel">
+        <div class="panel-title">Properties</div>
+        <div class="panel-body" id="rightBody"></div>
+      </aside>
+    </main>
+    <footer class="statusbar" id="statusbar">
+      <span id="statusMsg">Ready</span>
+      <span class="spacer"></span>
+      <span id="statusSel"></span>
+      <span id="statusBed"></span>
+      <label class="units">Units
+        <select id="unitSelect">
+          <option value="mm">mm</option>
+          <option value="cm">cm</option>
+          <option value="in">in</option>
+        </select>
+      </label>
+    </footer>
+  </div>
+  <div id="modalRoot"></div>
+  <div id="toasts" aria-live="polite"></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
